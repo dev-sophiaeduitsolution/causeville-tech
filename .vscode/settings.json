@@ -1,0 +1,53 @@
+{
+  // Tailwind CSS v4 introduces at-rules (@theme, @utility, @custom-variant)
+  // that VS Code's built-in CSS validator does not recognise. The Tailwind
+  // IntelliSense extension understands them, so silence the built-in linter
+  // rather than littering the stylesheet with suppressions.
+  "css.lint.unknownAtRules": "ignore",
+  "scss.lint.unknownAtRules": "ignore",
+  "less.lint.unknownAtRules": "ignore",
+
+  // Tailwind IntelliSense: treat our CSS as Tailwind and complete classes
+  // inside cn(...) and clsx-style helpers.
+  "files.associations": {
+    "*.css": "tailwindcss"
+  },
+  "tailwindCSS.classFunctions": ["cn"],
+  "editor.quickSuggestions": {
+    "strings": "on"
+  },
+
+  // Formatting
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "[typescript]": { "editor.defaultFormatter": "esbenp.prettier-vscode" },
+  "[typescriptreact]": { "editor.defaultFormatter": "esbenp.prettier-vscode" },
+  "[json]": { "editor.defaultFormatter": "esbenp.prettier-vscode" },
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "explicit"
+  },
+
+  // Use the workspace TypeScript version so editor errors match `tsc`.
+  "typescript.tsdk": "node_modules/typescript/lib",
+  "typescript.enablePromptUseWorkspaceTsdk": true,
+
+  // Brand and domain words, so the spell checker stops flagging them.
+  "cSpell.words": [
+    "CauseVille",
+    "Causeville",
+    "Sophia",
+    "jakarta",
+    "lucide",
+    "Resend",
+    "resend",
+    "hookform",
+    "zod",
+    "nonprofits",
+    "NGOs",
+    "metadatabase",
+    "webmanifest",
+    "orchid",
+    "oklab",
+    "turbopack"
+  ]
+}

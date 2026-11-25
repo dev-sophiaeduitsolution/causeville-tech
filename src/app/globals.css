@@ -1,26 +1,330 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* ==========================================================================
+   CauseVille Tech — Design System
+   Palette sampled directly from the official logo mark (leaf gradient):
+   cyan #0DB2FD → blue #1D55FE → indigo #2B4BFE → violet #8751FD → orchid #B46CFF
+   with the companion leaf green #2BB656 → #2B7B41.
+   ========================================================================== */
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@theme {
+  /* --- Brand ---------------------------------------------------------- */
+  --color-brand-cyan: #0db2fd;
+  --color-brand-sky: #1787ff;
+  --color-brand-blue: #1d55fe;
+  --color-brand-indigo: #2b4bfe;
+  --color-brand-iris: #4e3ffc;
+  --color-brand-violet: #8751fd;
+  --color-brand-orchid: #b46cff;
+  --color-brand-green: #2bb656;
+  --color-brand-green-deep: #2b7b41;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  /* Accessible variants of the brand arc. The logo's own cyan (#0DB2FD) only
+     reaches 2.4:1 against white, so it cannot carry white text or be used as
+     gradient text. These four stops trace the same cyan-blue -> violet arc
+     while every one clears 4.5:1 against white, in both directions. */
+  --color-action-1: #0f6fd8;
+  --color-action-2: #1d55fe;
+  --color-action-3: #5b35e0;
+  --color-action-4: #7e46ec;
+
+  /* Primary action scale, anchored on the logo's core indigo */
+  --color-primary-50: #eef2ff;
+  --color-primary-100: #e0e7ff;
+  --color-primary-200: #c7d2fe;
+  --color-primary-300: #a5b4fc;
+  --color-primary-400: #6b7cfe;
+  --color-primary-500: #2b4bfe;
+  --color-primary-600: #1d3ae0;
+  --color-primary-700: #182db4;
+  --color-primary-800: #16278f;
+  --color-primary-900: #152572;
+
+  /* --- Neutrals ------------------------------------------------------- */
+  --color-ink: #0b0d17;
+  --color-ink-soft: #1b2034;
+  --color-muted: #566078;
+  --color-muted-soft: #646d80;
+  --color-line: #e5e8f0;
+  --color-line-soft: #eef1f7;
+  --color-surface: #ffffff;
+  --color-surface-2: #f7f8fc;
+  --color-surface-3: #eff2f9;
+
+  /* --- Typography ----------------------------------------------------- */
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+  --text-display: clamp(2.4rem, 1.5rem + 3.4vw, 3.75rem);
+  --text-display--line-height: 1.04;
+  --text-display--letter-spacing: -0.035em;
+  --text-display--font-weight: 700;
+
+  --text-h2: clamp(1.9rem, 1.35rem + 2.1vw, 3rem);
+  --text-h2--line-height: 1.1;
+  --text-h2--letter-spacing: -0.028em;
+  --text-h2--font-weight: 700;
+
+  --text-h3: clamp(1.125rem, 1.05rem + 0.3vw, 1.3rem);
+  --text-h3--line-height: 1.3;
+  --text-h3--letter-spacing: -0.012em;
+  --text-h3--font-weight: 600;
+
+  --text-lead: clamp(1.0625rem, 1rem + 0.35vw, 1.1875rem);
+  --text-lead--line-height: 1.65;
+
+  /* --- Radius --------------------------------------------------------- */
+  --radius-xs: 0.5rem;
+  --radius-sm: 0.75rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.25rem;
+  --radius-xl: 1.75rem;
+  --radius-2xl: 2.25rem;
+
+  /* --- Elevation ------------------------------------------------------ */
+  --shadow-subtle: 0 1px 2px rgb(11 13 23 / 0.04), 0 1px 3px rgb(11 13 23 / 0.03);
+  --shadow-card: 0 2px 4px rgb(11 13 23 / 0.03), 0 12px 28px -12px rgb(11 13 23 / 0.1);
+  --shadow-lift: 0 8px 18px -6px rgb(27 32 52 / 0.12),
+    0 28px 48px -20px rgb(43 75 254 / 0.22);
+  --shadow-brand: 0 10px 30px -10px rgb(43 75 254 / 0.45);
+
+  /* --- Motion --------------------------------------------------------- */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-float-slow: float 18s var(--ease-out-soft) infinite;
+  --animate-float-slower: float 26s var(--ease-out-soft) infinite;
+  --animate-orbit: orbit 28s linear infinite;
+  --animate-pulse-ring: pulse-ring 4s var(--ease-out-soft) infinite;
+  --animate-dash: dash 3.2s linear infinite;
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0);
+    }
+    50% {
+      transform: translate3d(0, -14px, 0);
+    }
+  }
+
+  @keyframes orbit {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes pulse-ring {
+    0% {
+      transform: scale(0.92);
+      opacity: 0.55;
+    }
+    70% {
+      transform: scale(1.18);
+      opacity: 0;
+    }
+    100% {
+      transform: scale(1.18);
+      opacity: 0;
+    }
+  }
+
+  @keyframes dash {
+    to {
+      stroke-dashoffset: -28;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ==========================================================================
+   Base
+   ========================================================================== */
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    border-color: var(--color-line);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    /* Sticky header clearance for in-page anchors */
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-synthesis-weight: none;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Headings inherit the display family and optical tightening */
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* A single, consistent, high-contrast focus ring everywhere */
+  :focus-visible {
+    outline: 2px solid var(--color-primary-500);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background-color: color-mix(in oklab, var(--color-primary-500) 18%, white);
+    color: var(--color-ink);
+  }
+
+  /* Honour the OS reduced-motion preference across the whole site */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* ==========================================================================
+   Utilities
+   ========================================================================== */
+
+/* Page gutter + max width, used by every section */
+@utility container-page {
+  width: 100%;
+  margin-inline: auto;
+  max-width: 80rem;
+  padding-inline: 1.25rem;
+
+  @media (width >= 40rem) {
+    padding-inline: 2rem;
+  }
+
+  @media (width >= 64rem) {
+    padding-inline: 2.5rem;
+  }
+}
+
+/* Vertical rhythm for top-level sections */
+@utility section-y {
+  padding-block: clamp(4rem, 2.5rem + 6vw, 7.5rem);
+}
+
+/* Gradient TEXT on a light background.
+   Uses the accessible stops: gradient text must meet contrast just like any
+   other text, and the logo's literal cyan does not. */
+@utility text-gradient-brand {
+  background-image: linear-gradient(
+    100deg,
+    var(--color-action-1) 0%,
+    var(--color-action-2) 36%,
+    var(--color-action-3) 72%,
+    var(--color-action-4) 100%
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  /* Keep a readable colour if background-clip is unsupported */
+  @supports not (background-clip: text) {
+    color: var(--color-action-2);
+    background-image: none;
+  }
+}
+
+/* Gradient SURFACE that carries white text or white icons.
+   Every stop clears 4.5:1 against white. */
+@utility bg-gradient-action {
+  background-image: linear-gradient(
+    100deg,
+    var(--color-action-1) 0%,
+    var(--color-action-2) 36%,
+    var(--color-action-3) 72%,
+    var(--color-action-4) 100%
+  );
+}
+
+/* The literal logo gradient. DECORATIVE ONLY — hairlines, dots and glows that
+   carry no text and convey no information. Do not put text or a meaningful
+   icon on this; use `bg-gradient-action` for that. */
+@utility bg-gradient-brand {
+  background-image: linear-gradient(
+    100deg,
+    var(--color-brand-cyan) 0%,
+    var(--color-brand-blue) 38%,
+    var(--color-brand-violet) 74%,
+    var(--color-brand-orchid) 100%
+  );
+}
+
+/* Hairline gradient border via two layered backgrounds */
+@utility ring-gradient {
+  background-image:
+    linear-gradient(var(--color-surface), var(--color-surface)),
+    linear-gradient(
+      130deg,
+      var(--color-brand-cyan),
+      var(--color-brand-blue) 40%,
+      var(--color-brand-violet) 75%,
+      var(--color-brand-orchid)
+    );
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  border: 1px solid transparent;
+}
+
+/* Soft dotted grid, used behind the hero */
+@utility bg-dot-grid {
+  background-image: radial-gradient(
+    circle at 1px 1px,
+    rgb(43 75 254 / 0.14) 1px,
+    transparent 0
+  );
+  background-size: 28px 28px;
+}
+
+/* Scroll-reveal.
+   The hidden state is only ever applied by Reveal.tsx once JS has confirmed
+   the element is off-screen and that the user has not asked for reduced
+   motion. Without JS, content stays fully visible, readable and crawlable.
+
+   Note that only the "shown" state carries a transition: applying "hidden"
+   must take effect instantly, otherwise an element would visibly fade *out*
+   before it faded in. */
+@utility reveal {
+  @media (prefers-reduced-motion: no-preference) {
+    &[data-reveal="hidden"] {
+      opacity: 0;
+      transform: translate3d(0, 18px, 0);
+      will-change: opacity, transform;
+    }
+
+    &[data-reveal="shown"] {
+      opacity: 1;
+      transform: none;
+      transition:
+        opacity 0.7s var(--ease-out-soft),
+        transform 0.7s var(--ease-out-soft);
+      transition-delay: var(--reveal-delay, 0ms);
+    }
+  }
 }
