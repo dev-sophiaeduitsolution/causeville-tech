@@ -75,7 +75,7 @@ export function About() {
                   {siteConfig.parentCompany}
                 </a>
                 , which means our nonprofit work is backed by an established
-                engineering and education practice — the same teams, the same
+                engineering and education practice: the same teams, the same
                 standards, focused entirely on the social-impact sector.
               </p>
             </Reveal>

@@ -8,9 +8,9 @@ import { escapeHtml, sanitizeHeaderValue, sanitizeText } from "@/lib/utils";
  * Email delivery for contact-form enquiries, via Resend.
  *
  * Required environment variables (see `.env.example`):
- *   RESEND_API_KEY     — server-only secret, never exposed to the client.
- *   CONTACT_TO_EMAIL   — inbox that receives enquiries.
- *   CONTACT_FROM_EMAIL — verified sender on your Resend domain.
+ *   RESEND_API_KEY:     server-only secret, never exposed to the client.
+ *   CONTACT_TO_EMAIL:   inbox that receives enquiries.
+ *   CONTACT_FROM_EMAIL: verified sender on your Resend domain.
  *
  * Until these are set, `isEmailConfigured()` returns false and the route
  * handler responds honestly instead of pretending the message was sent.
@@ -63,7 +63,7 @@ export async function sendContactEnquiry(
   const message = sanitizeText(input.message);
 
   const subject = sanitizeHeaderValue(
-    `New enquiry — ${organization} (${service})`,
+    `New enquiry from ${organization} (${service})`,
   );
 
   const rows: Array<[string, string]> = [
@@ -90,7 +90,7 @@ export async function sendContactEnquiry(
   <div style="max-width:620px;margin:0 auto;background:#ffffff;border:1px solid #e5e8f0;border-radius:16px;overflow:hidden">
     <div style="padding:20px 28px;background:linear-gradient(100deg,#0f6fd8,#1d55fe 36%,#5b35e0 72%,#7e46ec)">
       <p style="margin:0;color:#ffffff;font-size:15px;font-weight:600;letter-spacing:-0.01em">
-        New enquiry — ${escapeHtml(siteConfig.name)}
+        New enquiry via ${escapeHtml(siteConfig.name)}
       </p>
     </div>
     <table role="presentation" style="width:100%;border-collapse:collapse;padding:8px">

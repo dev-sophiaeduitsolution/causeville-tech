@@ -36,9 +36,9 @@ import type {
  * Resolve the canonical site origin.
  *
  * Order of precedence:
- *   1. NEXT_PUBLIC_SITE_URL  — set this once the real domain is live.
- *   2. VERCEL_PROJECT_PRODUCTION_URL — injected automatically by Vercel.
- *   3. localhost — development fallback.
+ *   1. NEXT_PUBLIC_SITE_URL: set this once the real domain is live.
+ *   2. VERCEL_PROJECT_PRODUCTION_URL: injected automatically by Vercel.
+ *   3. localhost: development fallback.
  *
  * No domain is hard-coded, because the production domain has not been
  * purchased yet. See README → "Environment variables".
@@ -74,7 +74,7 @@ export const siteConfig = {
   url: siteUrl,
   title: "CauseVille Tech | Nonprofit Technology & Digital Solutions",
   description:
-    "CauseVille Tech builds technology for nonprofits, NGOs, charities and foundations — websites, custom platforms, AI and automation, integration and security that help mission-driven teams do more.",
+    "CauseVille Tech builds technology for nonprofits, NGOs, charities and foundations: websites, custom platforms, AI and automation, integration and security that help mission-driven teams do more.",
   shortDescription:
     "Technology solutions for nonprofits, NGOs, charities, foundations and social-impact organizations.",
   keywords: [
@@ -115,7 +115,7 @@ export const contactDetails: {
 /**
  * Social profiles.
  *
- * Deliberately empty — no placeholder URLs are published. Add an entry and it
+ * Deliberately empty, so no placeholder URLs are published. Add an entry and it
  * appears in the footer automatically:
  *   { label: "LinkedIn", href: "https://www.linkedin.com/company/…" }
  */
@@ -142,7 +142,7 @@ export const serviceCategories: ServiceCategory[] = [
     id: "digital-presence",
     title: "Digital Presence & Experience",
     summary:
-      "The public face of your mission — built to be fast, accessible and persuasive.",
+      "The public face of your mission, built to be fast, accessible and persuasive.",
     services: [
       {
         slug: "nonprofit-websites",
@@ -248,14 +248,14 @@ export const serviceCategories: ServiceCategory[] = [
   },
 ];
 
-/** Flat list — used by the contact form's service picker and by JSON-LD. */
+/** Flat list, used by the contact form's service picker and by JSON-LD. */
 export const allServices = serviceCategories.flatMap((c) => c.services);
 
 export const differentiators: Differentiator[] = [
   {
     title: "Built around your mission",
     description:
-      "We start from your programmes and the outcomes you report on — not from a template we happen to resell.",
+      "We start from your programmes and the outcomes you report on, not from a template we happen to resell.",
     icon: Target,
   },
   {
@@ -267,7 +267,7 @@ export const differentiators: Differentiator[] = [
   {
     title: "Practical, modern technology",
     description:
-      "Current, well-supported tooling chosen for longevity and low running cost — never technology for its own sake.",
+      "Current, well-supported tooling chosen for longevity and low running cost, never technology for its own sake.",
     icon: Compass,
   },
   {

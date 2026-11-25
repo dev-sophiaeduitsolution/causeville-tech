@@ -4,7 +4,7 @@ import { siteConfig } from "@/config/site";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: `${siteConfig.name} — ${siteConfig.tagline}`,
+    name: `${siteConfig.name}: ${siteConfig.tagline}`,
     short_name: siteConfig.name,
     description: siteConfig.shortDescription,
     start_url: "/",

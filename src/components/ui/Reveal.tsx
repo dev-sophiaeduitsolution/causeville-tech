@@ -13,8 +13,9 @@ import { cn } from "@/lib/utils";
  *  - Server-rendered markup is fully visible. If JavaScript never runs,
  *    nothing is hidden, so content is always readable and always crawlable.
  *  - The reveal is driven entirely through a `data-reveal` attribute and CSS.
- *    No React state is involved, so revealing an element costs zero re-renders
- *    — the browser just transitions two compositor-friendly properties.
+ *    No React state is involved, so revealing an element costs zero
+ *    re-renders. The browser just transitions two compositor-friendly
+ *    properties.
  *  - Elements already in the viewport on first paint are never hidden, so we
  *    never animate something the user is already looking at.
  *  - Each element stops being observed once shown.

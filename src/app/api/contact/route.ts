@@ -10,7 +10,7 @@ import type { ContactApiResponse } from "@/types";
 const MAX_BODY_BYTES = 16 * 1024;
 
 const GENERIC_SUCCESS =
-  "Thank you — your message is on its way. We'll be in touch shortly.";
+  "Thank you. Your message is on its way. We'll be in touch shortly.";
 
 function json(body: ContactApiResponse, init?: ResponseInit) {
   return NextResponse.json(body, init);
@@ -86,7 +86,7 @@ export async function POST(request: NextRequest) {
   if (!isEmailConfigured()) {
     // Never pretend a message was delivered when it was not.
     console.error(
-      "[contact] Email is not configured — enquiry was NOT delivered.",
+      "[contact] Email is not configured. Enquiry was NOT delivered.",
     );
     return json(
       {

@@ -4,7 +4,7 @@ import { cacheLife } from "next/cache";
  * The current year, for the footer copyright line.
  *
  * Next.js 16's Cache Components treat `new Date()` during prerender as an
- * unstable value and refuse to bake it into a static page — correctly, since
+ * unstable value and refuse to bake it into a static page. That is right, since
  * a hard-coded year would silently go stale.
  *
  * Marking this scope `"use cache"` with a daily lifetime keeps the page fully

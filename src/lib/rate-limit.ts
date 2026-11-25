@@ -5,7 +5,7 @@
  * each instance keeps its own counters, so this is a cheap first line of
  * defence against casual abuse rather than a distributed guarantee. If the
  * form starts attracting real volume, swap the Map for Upstash Redis or
- * Vercel KV behind the same `rateLimit()` signature — no caller changes.
+ * Vercel KV behind the same `rateLimit()` signature, with no caller changes.
  */
 
 type Bucket = { count: number; resetAt: number };
@@ -33,7 +33,7 @@ export function rateLimit(
     for (const [k, b] of buckets) {
       if (b.resetAt <= now) buckets.delete(k);
     }
-    // Still oversized? The window is doing its job badly — start fresh.
+    // Still oversized? The window is doing its job badly, so start fresh.
     if (buckets.size > MAX_TRACKED_KEYS) buckets.clear();
   }
 

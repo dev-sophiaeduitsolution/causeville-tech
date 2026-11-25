@@ -8,7 +8,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        // The contact endpoint accepts POST only — there is nothing to index.
+        // The contact endpoint accepts POST only, so there is nothing to index.
         disallow: ["/api/"],
       },
     ],

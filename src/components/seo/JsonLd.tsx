@@ -7,7 +7,7 @@ import { allServices, audiences, siteConfig, siteUrl } from "@/config/site";
  * organization, its parent, what it offers and who it serves. No ratings,
  * reviews, awards, addresses or contact points are asserted, because none
  * have been confirmed. Schema types are included because they describe this
- * page — not to inflate a count.
+ * page, not to inflate a count.
  */
 
 const ORG_ID = `${siteUrl}/#organization`;

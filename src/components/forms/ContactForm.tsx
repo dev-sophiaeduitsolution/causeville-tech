@@ -248,7 +248,7 @@ export function ContactForm() {
         />
       </Field>
 
-      {/* Honeypot — hidden from people, irresistible to bots. */}
+      {/* Honeypot: hidden from people, irresistible to bots. */}
       <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
         <label htmlFor={fieldId("company")}>
           Company (leave this field empty)
@@ -283,7 +283,7 @@ export function ContactForm() {
         )}
       </button>
 
-      {/* Form-level status — announced to assistive technology */}
+      {/* Form-level status, announced to assistive technology */}
       <div aria-live="polite" role="status" className="min-h-0">
         {status.kind === "success" ? (
           <p className="flex items-start gap-2.5 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800">

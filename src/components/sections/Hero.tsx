@@ -12,7 +12,7 @@ export function Hero() {
       aria-labelledby="hero-heading"
       className="relative overflow-hidden pt-28 pb-16 sm:pt-32 md:pt-36 lg:pb-24"
     >
-      {/* Background wash — sampled from the logo's own backdrop */}
+      {/* Background wash, sampled from the logo's own backdrop */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10 [mask-image:linear-gradient(to_bottom,black_78%,transparent)]"

@@ -34,7 +34,7 @@ export function SiteFooter() {
 
             <p className="mt-6 max-w-sm text-sm leading-relaxed text-muted">
               {siteConfig.name} builds websites, platforms, integrations and
-              automation for nonprofits, NGOs, charities and foundations —
+              automation for nonprofits, NGOs, charities and foundations:
               technology that helps mission-driven teams do more with what they
               have.
             </p>

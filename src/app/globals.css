@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /* ==========================================================================
-   CauseVille Tech — Design System
+   CauseVille Tech Design System
    Palette sampled directly from the official logo mark (leaf gradient):
    cyan #0DB2FD → blue #1D55FE → indigo #2B4BFE → violet #8751FD → orchid #B46CFF
    with the companion leaf green #2BB656 → #2B7B41.
@@ -263,7 +263,7 @@
   );
 }
 
-/* The literal logo gradient. DECORATIVE ONLY — hairlines, dots and glows that
+/* The literal logo gradient. DECORATIVE ONLY: hairlines, dots and glows that
    carry no text and convey no information. Do not put text or a meaningful
    icon on this; use `bg-gradient-action` for that. */
 @utility bg-gradient-brand {

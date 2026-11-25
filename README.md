@@ -3,7 +3,7 @@
 **Technology for Every Cause.**
 A brand by Sophia Edu & IT Solutions.
 
-A single-page, conversion-focused marketing site for CauseVille Tech — a technology
+A single-page, conversion-focused marketing site for CauseVille Tech, a technology
 practice serving nonprofits, NGOs, charities, foundations and social-impact
 organizations across the US, UK, Europe and beyond.
 
@@ -49,7 +49,7 @@ Open <http://localhost:3000>.
 
 To type-check on its own: `npx tsc --noEmit`.
 
-> Do **not** use the Live Server extension for this project — it serves static
+> Do **not** use the Live Server extension for this project. It serves static
 > files and cannot run the App Router, the API route or server components.
 
 ---
@@ -86,7 +86,7 @@ switches over cleanly the moment you set the variable.
 
 The form is fully implemented and genuinely submits. Until the three email
 variables are set, `POST /api/contact` returns **HTTP 503** with an honest
-message — it never pretends a message was delivered.
+message. It never pretends a message was delivered.
 
 1. Create an account at <https://resend.com>.
 2. **Domains → Add Domain**, then add the DNS records Resend gives you (SPF,
@@ -109,20 +109,20 @@ which Resend allows for trial sends to your own address.
 4. Re-validates every field with the **same Zod schema the browser used**
    (`src/lib/validations.ts`), returning per-field errors the form displays
    inline.
-5. Applies two spam heuristics — a hidden honeypot field, and a minimum
+5. Applies two spam heuristics: a hidden honeypot field, and a minimum
    time-on-page of 3 seconds. Both answer with the ordinary success response so
    an automated submitter learns nothing about why it was dropped.
 6. Sends via Resend, with the sender's address as `Reply-To`. Input is
    sanitised and HTML-escaped, and CR/LF is stripped from header values to
    prevent header injection.
-7. Returns 502 and logs server-side if delivery fails — the visitor sees a
+7. Returns 502 and logs server-side if delivery fails. The visitor sees a
    friendly retry message, never a stack trace.
 
 > **Rate-limiting scope.** The limiter lives in a single server instance's
 > memory, so on serverless each instance counts separately. That is a cheap
 > first line of defence, not a distributed guarantee. If the form attracts real
 > volume, swap the `Map` in `src/lib/rate-limit.ts` for Upstash Redis or Vercel
-> KV behind the same `rateLimit()` signature — no caller changes needed.
+> KV behind the same `rateLimit()` signature, with no caller changes needed.
 
 ---
 
@@ -195,13 +195,13 @@ keyframes.
 ### Colour contrast and the gradient
 
 The logo's cyan (`#0DB2FD`) is beautiful but reaches only **2.4:1** against
-white — it cannot legally carry white text, and it cannot be used as gradient
+white, so it cannot legally carry white text, and it cannot be used as gradient
 text either. So the system defines two gradients:
 
-- `bg-gradient-brand` — the literal logo gradient. **Decorative only**: hairlines,
+- `bg-gradient-brand` is the literal logo gradient. **Decorative only**: hairlines,
   the eyebrow dot, the hero rule, background glows. Nothing that carries text or
   meaning.
-- `bg-gradient-action` / `text-gradient-brand` — the same cyan-blue → violet arc
+- `bg-gradient-action` / `text-gradient-brand` is the same cyan-blue to violet arc
   shifted deeper (`#0F6FD8 → #1D55FE → #5B35E0 → #7E46EC`). Every stop clears
   **4.5:1 against white in both directions**, so it is safe for buttons with
   white labels and for gradient headings.
@@ -214,7 +214,7 @@ unaffected. Every text/background pair in the system was measured; all pass AA.
 The supplied logo is a JPEG on a white background, which cannot sit on tinted
 sections and softens when scaled. Rather than redraw it, the mark's outlines
 were **traced from the supplied brand PNG** and its gradients sampled from the
-same file. The resulting SVG matches the original at **98–99% pixel agreement**,
+same file. The resulting SVG matches the original at **98 to 99% pixel agreement**,
 is ~2.5 KB, has a transparent background and stays sharp at any size. The
 original artwork is kept at `public/logos/causeville-logo-original.jpeg`.
 
@@ -231,7 +231,7 @@ selectable, translatable and accessible.
 | `next`, `react`      | Next.js 16 App Router with Cache Components, React 19.                           |
 | `tailwindcss` v4     | Design tokens and utilities, configured entirely in CSS.                         |
 | `lucide-react`       | Icon set. Tree-shaken, so only the icons used are bundled.                       |
-| `react-hook-form`    | Uncontrolled form state — minimal re-renders, good accessible error handling.    |
+| `react-hook-form`    | Uncontrolled form state: minimal re-renders, good accessible error handling.   |
 | `zod`                | One validation schema shared by the browser and the server.                      |
 | `@hookform/resolvers`| Bridges the two above.                                                           |
 | `resend`             | Transactional email for enquiries.                                               |
@@ -248,23 +248,23 @@ applied when the visitor prefers reduced motion.
 
 ## SEO and GEO
 
-**Metadata** — title template, description, keywords, canonical, `metadataBase`,
+**Metadata.** Title template, description, keywords, canonical, `metadataBase`,
 robots directives (including `max-image-preview:large`), Open Graph, Twitter
 summary-large-image, the full favicon set, web manifest and theme colour.
 
-**Structured data** (`src/components/seo/JsonLd.tsx`) — a single `@graph` with
+**Structured data** (`src/components/seo/JsonLd.tsx`) is a single `@graph` with
 `Organization` (including `parentOrganization`, `areaServed`, `knowsAbout` and a
 `makesOffer` list covering all twelve services), `WebSite` and `WebPage`. It
 asserts **no** ratings, reviews, awards, addresses or contact points, because
 none have been confirmed. `ContactPoint` should be added once real details
 exist.
 
-**Crawl files** — `robots.txt` (allows everything except `/api/`), `sitemap.xml`
+**Crawl files.** `robots.txt` (allows everything except `/api/`), `sitemap.xml`
 and `llms.txt`. `llms.txt` is generated from the same config as the page, so it
 cannot drift, and it explicitly tells answer engines that no client names,
 case studies or statistics are published for this brand.
 
-**Semantics** — one `<h1>`, a clean H2/H3/H4 hierarchy with no skipped levels,
+**Semantics.** One `<h1>`, a clean H2/H3/H4 hierarchy with no skipped levels,
 `<header>`/`<nav>`/`<main>`/`<footer>` landmarks, descriptive link text and
 labelled form controls. Verified: see [Before you go live](#before-you-go-live).
 
@@ -280,8 +280,8 @@ labelled form controls. Verified: see [Before you go live](#before-you-go-live).
   `display: swap`, with a matched system fallback stack to limit reflow.
 - The hero visual has a fixed aspect ratio, so it reserves its space on first
   paint and contributes no CLS.
-- Animations are limited to `opacity` and `transform` — compositor-only
-  properties — and every one is inside a `motion-safe` guard or the global
+- Animations are limited to `opacity` and `transform`, which are
+  compositor-only properties, and every one is inside a `motion-safe` guard or the global
   `prefers-reduced-motion` reset.
 - No third-party scripts, no analytics, no cookie banner, no web fonts from a
   third-party origin.
@@ -336,7 +336,7 @@ git remote add origin https://github.com/<your-username>/causeville-tech.git
 git push -u origin main
 ```
 
-Confirm `.env.local` is **not** in the push — `.gitignore` excludes `.env*` while
+Confirm `.env.local` is **not** in the push. `.gitignore` excludes `.env*` while
 deliberately keeping `.env.example`.
 
 ### 2. Connect to Vercel
@@ -357,7 +357,7 @@ Pushes to `main` deploy to production; pull requests get preview URLs.
 
 1. Buy the domain from any registrar.
 2. In Vercel: **Project → Settings → Domains → Add**, enter it.
-3. Apply the DNS records Vercel shows at your registrar — usually an `A` record
+3. Apply the DNS records Vercel shows at your registrar, usually an `A` record
    for the apex and a `CNAME` for `www`.
 4. Wait for DNS to propagate; Vercel issues the TLS certificate automatically.
 5. Set `NEXT_PUBLIC_SITE_URL` to `https://your-domain.org` (no trailing slash)
@@ -392,7 +392,7 @@ Pushes to `main` deploy to production; pull requests get preview URLs.
 
 ## Before you go live
 
-### Known placeholders — nothing has been invented
+### Known placeholders: nothing has been invented
 
 No contact email, phone number, address or social media URL has been made up.
 They are `null`/empty in `src/config/site.ts`, and the UI simply omits those
@@ -421,10 +421,10 @@ Once real contact details exist, consider adding a `ContactPoint` to the
 
 ### Verification already performed
 
-- `npm run build` — clean; 9 of 10 routes statically prerendered.
-- `npx tsc --noEmit` — no type errors.
-- `npx eslint .` — no errors or warnings.
-- Browser console across home, privacy and 404 at desktop, tablet and mobile —
+- `npm run build`: clean; 9 of 10 routes statically prerendered.
+- `npx tsc --noEmit`: no type errors.
+- `npx eslint .`: no errors or warnings.
+- Browser console across home, privacy and 404 at desktop, tablet and mobile:
   no errors, no React warnings, no hydration mismatches.
 - **No horizontal overflow at 320, 360, 390, 414, 480, 640, 768, 834, 1024,
   1280, 1440 and 1920 px.**
@@ -432,7 +432,7 @@ Once real contact details exist, consider adding a `ContactPoint` to the
   unlabelled form fields, zero empty links or unnamed buttons, zero broken
   in-page anchors, external link carries `rel="noopener"`.
 - **Colour contrast: every text/background pair measured; 0 below 4.5:1.** Three
-  failures found during review were fixed — the gradient's cyan end under white
+  failures found during review were fixed: the gradient's cyan end under white
   button text (2.4:1), gradient heading text (2.4:1), and small print at
   `#7C8599` (3.7:1).
 - Interactive targets meet the WCAG 2.2 24x24 minimum, apart from links that sit

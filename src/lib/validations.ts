@@ -48,7 +48,7 @@ export const contactFormSchema = z.object({
   message: z
     .string()
     .trim()
-    .min(20, "Please tell us a little more — at least 20 characters.")
+    .min(20, "Please tell us a little more: at least 20 characters.")
     .max(3000, "Message must be 3000 characters or fewer."),
 
   /**
@@ -70,7 +70,7 @@ export const contactFormSchema = z.object({
 
 export type ContactFormValues = z.infer<typeof contactFormSchema>;
 
-/** The client never needs to supply these — they are anti-spam plumbing. */
+/** The client never needs to supply these: they are anti-spam plumbing. */
 export type ContactFormFields = Omit<ContactFormValues, "company" | "elapsedMs">;
 
 /** Minimum time on-page, in ms, before a submission is considered human. */
@@ -78,5 +78,5 @@ export const MIN_FILL_TIME_MS = 3000;
 
 /** Values as they leave the browser inputs (before coercion/defaults). */
 export type ContactFormInput = z.input<typeof contactFormSchema>;
-/** Values after parsing — what the submit handler and the server work with. */
+/** Values after parsing: what the submit handler and the server work with. */
 export type ContactFormOutput = z.output<typeof contactFormSchema>;

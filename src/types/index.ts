@@ -6,7 +6,7 @@ export type NavItem = {
 };
 
 export type Service = {
-  /** Stable slug — also used as the value submitted by the contact form. */
+  /** Stable slug. Also used as the value submitted by the contact form. */
   slug: string;
   title: string;
   description: string;

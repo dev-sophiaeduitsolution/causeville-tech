@@ -110,7 +110,7 @@ export function SiteHeader() {
           href="#home"
           onClick={close}
           className="shrink-0 rounded-lg"
-          aria-label={`${"CauseVille Tech"} — back to top`}
+          aria-label={`${"CauseVille Tech"}, back to top`}
         >
           <Logo idPrefix="header" />
         </a>

@@ -41,7 +41,7 @@ export function WhoWeServe() {
             </Reveal>
           ))}
 
-          {/* Closing tile — keeps the grid visually complete and invites the rest */}
+          {/* Closing tile, which keeps the grid complete and invites the rest */}
           <Reveal as="li" delay={210}>
             <a
               href="#contact"

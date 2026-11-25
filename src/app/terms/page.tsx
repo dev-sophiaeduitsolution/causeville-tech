@@ -19,7 +19,7 @@ export default function TermsPage() {
     <LegalShell
       title="Terms & Conditions"
       updated="2026-11-26"
-      intro={`These terms govern your use of this website. They do not govern any project we may go on to deliver for you — that is covered by a separate signed agreement.`}
+      intro={`These terms govern your use of this website. They do not govern any project we may go on to deliver for you. That is covered by a separate signed agreement.`}
     >
       <LegalSection heading="About these terms">
         <p>

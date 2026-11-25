@@ -9,7 +9,7 @@ const assurances = [
   {
     title: "A real reply, from a real engineer",
     description:
-      "Your enquiry reaches the team who would actually do the work — not a sales queue.",
+      "Your enquiry reaches the team who would actually do the work, not a sales queue.",
     icon: Clock,
   },
   {

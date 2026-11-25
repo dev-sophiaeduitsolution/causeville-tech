@@ -7,7 +7,7 @@ import {
 } from "@/config/site";
 
 /**
- * /llms.txt — a plain-text summary for AI answer engines.
+ * /llms.txt: a plain-text summary for AI answer engines.
  *
  * Generated from the same config that renders the page, so it can never drift
  * out of sync with what the site actually says. This is a discovery aid, not a
@@ -43,7 +43,7 @@ export async function GET() {
   for (const category of serviceCategories) {
     lines.push(`### ${category.title}`, "", category.summary, "");
     for (const service of category.services) {
-      lines.push(`- **${service.title}** — ${service.description}`);
+      lines.push(`- **${service.title}**: ${service.description}`);
     }
     lines.push("");
   }
@@ -51,7 +51,7 @@ export async function GET() {
   lines.push(
     "## Why organizations choose CauseVille Tech",
     "",
-    ...differentiators.map((d) => `- **${d.title}** — ${d.description}`),
+    ...differentiators.map((d) => `- **${d.title}**: ${d.description}`),
     "",
     "## Contact",
     "",

@@ -6,7 +6,7 @@ import { siteConfig } from "@/config/site";
  *
  * Vector reproduction of the supplied logo artwork: the outlines were traced
  * from the brand PNG (98-99% pixel agreement with the original) and the
- * gradients sampled from it, so this is the same mark — not a redesign.
+ * gradients sampled from it, so this is the same mark, not a redesign.
  * Inline SVG keeps it crisp at every size with no extra network request.
  *
  * `idPrefix` must be unique per instance so the gradient IDs never collide

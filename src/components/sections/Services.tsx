@@ -74,7 +74,7 @@ export function Services() {
                       >
                         <span>
                           Discuss this
-                          <span className="sr-only"> — {service.title}</span>
+                          <span className="sr-only"> service: {service.title}</span>
                         </span>
                         <ArrowRight
                           className="size-3.5 transition-transform duration-200 group-hover:translate-x-1"

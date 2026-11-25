@@ -11,7 +11,7 @@ import { LogoMark } from "@/components/ui/Logo";
 /**
  * Hero visual: the mission ecosystem that CauseVille Tech connects.
  *
- * Built entirely from SVG + HTML + CSS — no raster imagery, no canvas, no
+ * Built entirely from SVG + HTML + CSS: no raster imagery, no canvas, no
  * animation library. It costs one extra element tree and zero kilobytes of
  * JavaScript, and it stays crisp on every display. The container has a fixed
  * aspect ratio so it reserves its space on first paint and contributes no CLS.

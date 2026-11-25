@@ -62,7 +62,7 @@ export default function PrivacyPage() {
         </p>
         <p>
           Our lawful basis under the UK GDPR and EU GDPR is legitimate interest
-          — responding to a business enquiry you initiated — and, where you ask
+          (responding to a business enquiry you initiated) and, where you ask
           us to follow up further, the steps taken at your request prior to
           entering a contract.
         </p>
@@ -111,7 +111,7 @@ export default function PrivacyPage() {
           Depending on where you live, you may have the right to access a copy
           of your data, correct it, delete it, restrict or object to how we use
           it, or receive it in a portable format. You can also complain to your
-          local data protection authority — in the UK, the Information
+          local data protection authority. In the UK that is the Information
           Commissioner&rsquo;s Office.
         </p>
         <p>
@@ -124,7 +124,7 @@ export default function PrivacyPage() {
       <LegalSection heading="Cookies">
         <p>
           This website sets no cookies and uses no browser storage. If that
-          changes — for example if analytics are added later — this policy will
+          changes, for example if analytics are added later, this policy will
           be updated first and consent will be requested where the law requires
           it.
         </p>
